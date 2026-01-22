@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Bar</title>
+
+
+    <style>
+        :root {
+            --bg-color: #e0e5ec;
+            --nav-bg: #2c3e50;
+            
+            --text-color: #ecf0f1;
+            --accent-color: #3498db;
+
+
+            --height: 70px;
+            --max-width: 600px;
+            --btn-size: 70px;
+
+            /* Cong thuc tham khao */
+            --move-distance: calc((var(--max-width) / 2) - (var(--btn-size) / 2));
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(175, 218, 255);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-bar {
+            height: var(--height);
+            background-color: var(--nav-bg);
+            border-radius: 35px;
+            width: 0;
+            opacity: 0;
+            visibility: hidden;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            
+            
+            transition: all 1.5s cubic-bezier(0.66, -0.57, 0.2, 1.7);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            position: absolute;
+            z-index: 5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            white-space: nowrap;
+            padding-right: 60px;
+            perspective: 1000px; 
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            gap: 8px;
+            opacity: 0;
+            transform: rotateY(2100deg); 
+            /* Tham khảo thuộc tính làm điểm treo (Cụ thể là ở giữa) */
+            transform-origin: center;
+            
+            transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        opacity 1s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--accent-color);
+        }
+
+        .toggle-btn {
+            width: var(--btn-size);
+            height: var(--btn-size);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            border-radius: 50%;
+            background-color: var(--nav-bg);
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      
+            
+            transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), background-color 0.3s;
+            z-index: 10;
+        }
+
+        .toggle-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .toggle-btn span {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: transform 2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            position: absolute;
+        }
+
+        .toggle-btn span:nth-child(1) { transform: translateY(-5px); }
+        .toggle-btn span:nth-child(2) { transform: translateY(5px); }
+
+
+        .wrapper.active .nav-bar {
+            width: var(--max-width);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .wrapper.active .nav-links a {
+            opacity: 1;
+            transform: rotateY(0deg); 
+        }
+
+        /* Một tính năng hay khi kiểm soát tốc độ từng phần tử con trong navbar */
+        .wrapper.active .nav-links a:nth-child(1) { 
+            transition-delay: 0.3s; 
+        }
+        .wrapper.active .nav-links a:nth-child(2) { 
+            transition-delay: 0.4s; 
+        }
+        .wrapper.active .nav-links a:nth-child(3) { 
+            transition-delay: 0.5s; 
+        }
+        .wrapper.active .nav-links a:nth-child(4) { 
+            transition-delay: 0.6s; 
+        }
+
+
+        .wrapper.active .toggle-btn {
+            transform: translateX(var(--move-distance)) rotate(1080deg);
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        .wrapper.active .toggle-btn span:nth-child(1) {
+            transform: translateY(0) rotate(45deg);
+            background-color: #e74c3c;
+        }
+        
+        .wrapper.active .toggle-btn span:nth-child(2) {
+            transform: translateY(0) rotate(-45deg);
+            background-color: #e74c3c;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="wrapper" id="navWrapper">
+        <nav class="nav-bar">
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Work</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+        </nav>
+
+        <button class="toggle-btn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const wrapper = document.getElementById('navWrapper');
+            wrapper.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
