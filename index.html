@@ -7,7 +7,7 @@
 
 
     <style>
-        :root {
+        :root{
             --bg-color: #e0e5ec;
             --nav-bg: #2c3e50;
             
@@ -23,7 +23,7 @@
             --move-distance: calc((var(--max-width) / 2) - (var(--btn-size) / 2));
         }
 
-        body {
+        body{
             margin: 0;
             height: 100vh;
             display: flex;
@@ -32,16 +32,18 @@
             background-color: rgb(175, 218, 255);
             font-family: 'Segoe UI', sans-serif;
             overflow: hidden;
+            box-sizing: border-box;
+            padding: 10px;
         }
 
-        .wrapper {
+        .wrapper{
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .nav-bar {
+        .nav-bar{
             height: var(--height);
             background-color: var(--nav-bg);
             border-radius: 35px;
@@ -61,7 +63,7 @@
             z-index: 5;
         }
 
-        .nav-links {
+        .nav-links{
             display: flex;
             gap: 20px;
             white-space: nowrap;
@@ -69,7 +71,7 @@
             perspective: 1000px; 
         }
 
-        .nav-links a {
+        .nav-links a{
             display: flex;
             align-items: center;
             color: var(--text-color);
@@ -87,12 +89,12 @@
                         opacity 1s;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover{
             background-color: rgba(255,255,255,0.1);
             color: var(--accent-color);
         }
 
-        .toggle-btn {
+        .toggle-btn{
             width: var(--btn-size);
             height: var(--btn-size);
             display: flex;
@@ -112,11 +114,11 @@
             z-index: 10;
         }
 
-        .toggle-btn:hover {
+        .toggle-btn:hover{
             background-color: var(--accent-color);
         }
 
-        .toggle-btn span {
+        .toggle-btn span{
             display: block;
             width: 30px;
             height: 3px;
@@ -126,17 +128,22 @@
             position: absolute;
         }
 
-        .toggle-btn span:nth-child(1) { transform: translateY(-5px); }
-        .toggle-btn span:nth-child(2) { transform: translateY(5px); }
+
+        .toggle-btn span:nth-child(1){ 
+            transform: translateY(-5px); 
+        }
+        .toggle-btn span:nth-child(2){ 
+            transform: translateY(5px); 
+        }
 
 
-        .wrapper.active .nav-bar {
+        .wrapper.active .nav-bar{
             width: var(--max-width);
             opacity: 1;
             visibility: visible;
         }
 
-        .wrapper.active .nav-links a {
+        .wrapper.active .nav-links a{
             opacity: 1;
             transform: rotateY(0deg); 
         }
@@ -156,22 +163,44 @@
         }
 
 
-        .wrapper.active .toggle-btn {
+        .wrapper.active .toggle-btn{
             transform: translateX(var(--move-distance)) rotate(1080deg);
             background-color: transparent;
             box-shadow: none;
         }
 
-        .wrapper.active .toggle-btn span:nth-child(1) {
+        .wrapper.active .toggle-btn span:nth-child(1){
             transform: translateY(0) rotate(45deg);
             background-color: #e74c3c;
         }
         
-        .wrapper.active .toggle-btn span:nth-child(2) {
+        .wrapper.active .toggle-btn span:nth-child(2){
             transform: translateY(0) rotate(-45deg);
             background-color: #e74c3c;
         }
 
+        @media screen and (max-width: 600px) {
+            :root{
+                --max-width: 350px;                
+                --height: 60px; 
+
+                --btn-size: 50px;   
+            }
+
+            .nav-bar{
+                border-radius: 30px; 
+            }
+
+            .nav-links{
+                gap: 5px; 
+                padding-right: 55px; 
+            }
+
+            .nav-links a{
+                font-size: 13px; 
+                padding: 8px 10px; 
+            }
+        }
     </style>
 </head>
 <body>
